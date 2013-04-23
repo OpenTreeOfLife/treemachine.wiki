@@ -48,14 +48,15 @@ If the node has taxonomy associated with it, it will have the properties
 * **METADATAFOR**: the relationship pointing from metadata node to the root node(s). It currently has no additional properties.
 
 ## Indices
+Indices work with a key1,key2 and value. So for example, often key1 will just be "name" and then key2 will be a name like "Panda" and then the value would be the node in the graph for Panda. For node indices, the value will be a node and for relationships the value will be a relationship. There is also the ability to have 
 ### Node indices
-* **sourceMetaNodes**:
-* **graphNamedNodes**:
-* **synTaxUIDNodes**:
-* **sourceRootNodes**:
-* **graphTaxNewNodes**:
-* **graphNamedNodesSyns**:
-* **graphTaxUIDNodes**:
+* **sourceMetaNodes**: key1=source, key2=the source name or id, the nodes are the metadata nodes for the input source trees
+* **graphNamedNodes**: key1=name, key2=the name you are looking for, the nodes are nodes with names (probably from the taxonomy)
+* **synTaxUIDNodes**: key1=tax_uid, key2=the ottol id of the synonym, the node will be the taxonomy node not the synonym
+* **sourceRootNodes**: key1=rootnode or rootnodeForID, key2=the source name or id, the node will be the the source root node  
+* **graphTaxNewNodes**: key1=tax_uid or phylografter_study, key2=ottol id or phylografter study id, the node will be the taxonomy node
+* **graphNamedNodesSyns**: key1=name, key2=synonym, the node will be the taxonomy node 
+* **graphTaxUIDNodes**: key1=tax_uid, key2=the ottol id of the node, the node will be the taxonomy node 
 
 ### Relationship indices
 * **sourceRels**: 
