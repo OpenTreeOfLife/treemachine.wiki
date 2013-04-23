@@ -1,1 +1,4 @@
-Nexson vocabulary can be found [here](https://docs.google.com/spreadsheet/ccc?key=0ArYBkaCSQjOwdDE0MXlKMktvRFR1dllrTXQxQTY5V0E#gid=0).
+
+Information for programming with treemachine
+* Controlled vocabulary 
+* Nexson vocabulary can be found [here](https://docs.google.com/spreadsheet/ccc?key=0ArYBkaCSQjOwdDE0MXlKMktvRFR1dllrTXQxQTY5V0E#gid=0).
