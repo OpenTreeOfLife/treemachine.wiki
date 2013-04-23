@@ -1,1 +1,1 @@
-Welcome to the opentree-treemachine wiki!
+Nexson vocabulary can be found [here](https://docs.google.com/spreadsheet/ccc?key=0ArYBkaCSQjOwdDE0MXlKMktvRFR1dllrTXQxQTY5V0E#gid=0).
