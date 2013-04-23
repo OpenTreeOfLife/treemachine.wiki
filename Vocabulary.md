@@ -59,7 +59,7 @@ Indices work with a key1,key2 and value. So for example, often key1 will just be
 * **graphTaxUIDNodes**: key1=tax_uid, key2=the ottol id of the node, the node will be the taxonomy node 
 
 ### Relationship indices
-* **sourceRels**: 
+* **sourceRels**: key1=source, key2=source name or id, the relationships in this source will all be returned
 
 # Jade objects
 There are objects that are present in the jade package. 
