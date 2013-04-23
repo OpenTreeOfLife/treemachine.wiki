@@ -16,8 +16,27 @@ For each of the source trees loaded in the graph there will be a metadata node. 
 
 ### Default node
 These are the typical nodes in the graph. They have the properties
+* **mrca**:
+* **nested_mrca**:
+If the node has taxonomy associated with it, it will have the properties
+* **name**: 
+* **uniqname**: 
+* **tax_rank**: 
+* **tax_source**: 
+* **tax_sourceid**: 
+* **tax_parent_uid**: 
+* **tax_uid**: 
+* **tax_sourcepid**: 
+
 
 ## Relationship types and properties of relationships
+* **MRCACHILDOF**: the standard relationship in the graph that is used for traversing. There will only be one of these between two nodes. They have no relationship to the source trees that are input and are just used for easy traversing. The start node is the child and the end node is the parent.
+* **TAXCHILDOF**: the standard node for connecting nodes with names. The start node is the child and the end node is the parent. Has the properties
+    * 
+* **SYNONYMOF**: the node for connecting synonyms (if there are any) of a node to the node.
+* **STREECHILDOF**: //standard rel for input tree, from node to parent
+* **SYNTHCHILDOF**: // standard rel for stored synthesis tree
+* **METADATAFOR**:
 
 ## Indices
 
