@@ -16,18 +16,17 @@ For each of the source trees loaded in the graph there will be a metadata node. 
 
 ### Default node
 These are the typical nodes in the graph. They have the properties
-* **mrca**:
-* **nested_mrca**:
+* **mrca**: list of the taxa Long database ids included in this node
+* **nested_mrca**: list of the nested taxa Long database ids included in this node
 If the node has taxonomy associated with it, it will have the properties
-* **name**: 
-* **uniqname**: 
-* **tax_rank**: 
-* **tax_source**: 
-* **tax_sourceid**: 
-* **tax_parent_uid**: 
-* **tax_uid**: 
-* **tax_sourcepid**: 
-
+* **name**: name for the node
+* **uniqname**: unique name for the node (if there are homonyms)
+* **tax_rank**: rank from the source taxonomy
+* **tax_source**: source for the name (probably ottol)
+* **tax_sourceid**: original unique id from the source
+* **tax_parent_uid**: ottol id for the parent
+* **tax_uid**: ottol id for the name
+* **tax_sourcepid**: original unique id for the parent from the source
 
 ## Relationship types and properties of relationships
 * **MRCACHILDOF**: the standard relationship in the graph that is used for traversing. There will only be one of these between two nodes. They have no relationship to the source trees that are input and are just used for easy traversing. The start node is the child and the end node is the parent. There are no properties for these relationships currently.
