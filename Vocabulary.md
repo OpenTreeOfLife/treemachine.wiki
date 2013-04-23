@@ -40,11 +40,12 @@ If the node has taxonomy associated with it, it will have the properties
     * **branch_length**: branch lengths as read from the original source trees.
     * **licas**: the reference to the least inclusive common ancestor nodes. There can be at least 1 and as many as there are ambiguous mappings.
     * **exclusive_mrca**: the list of the mrcas that are exclusive to this node
-    * **root_exclusive_mrca**: the list of the taxa (with the list being the original mapping to the Long ids of the nodes in the graph) **this is currently the same as the metadata node original_taxa_map and can be deleted once the references are corrected in the code**
+    * **root_exclusive_mrca**: the list of the taxa (with the list being the original mapping to the Long ids of the nodes in the graph) **NOTE** this is currently the same as the metadata node original_taxa_map and can be deleted once the references are corrected in the code
     * **source**: the name of the source from which this relationship came
-    * **inclusive_relids**: 
-* **SYNTHCHILDOF**: // standard rel for stored synthesis tree
-* **METADATAFOR**:
+    * **inclusive_relids**: the list of streechildof relationships that are involved with this mapping.  
+* **SYNTHCHILDOF**: the relationship created from synthesis analysis. The start node is the child and the end node is the parent.
+    * **name**: name for the synthesis stored tree
+* **METADATAFOR**: the relationship pointing from metadata node to the root node(s). It currently has no additional properties.
 
 ## Indices
 
