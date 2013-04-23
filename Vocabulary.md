@@ -32,7 +32,9 @@ If the node has taxonomy associated with it, it will have the properties
 ## Relationship types and properties of relationships
 * **MRCACHILDOF**: the standard relationship in the graph that is used for traversing. There will only be one of these between two nodes. They have no relationship to the source trees that are input and are just used for easy traversing. The start node is the child and the end node is the parent.
 * **TAXCHILDOF**: the standard node for connecting nodes with names. The start node is the child and the end node is the parent. Has the properties
-    * 
+    * **source**:
+    * **childid**: 
+    * **parentid**: 
 * **SYNONYMOF**: the node for connecting synonyms (if there are any) of a node to the node.
 * **STREECHILDOF**: //standard rel for input tree, from node to parent
 * **SYNTHCHILDOF**: // standard rel for stored synthesis tree
