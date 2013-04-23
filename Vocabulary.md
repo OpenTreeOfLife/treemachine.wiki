@@ -30,7 +30,7 @@ If the node has taxonomy associated with it, it will have the properties
 
 
 ## Relationship types and properties of relationships
-* **MRCACHILDOF**: the standard relationship in the graph that is used for traversing. There will only be one of these between two nodes. They have no relationship to the source trees that are input and are just used for easy traversing. The start node is the child and the end node is the parent.
+* **MRCACHILDOF**: the standard relationship in the graph that is used for traversing. There will only be one of these between two nodes. They have no relationship to the source trees that are input and are just used for easy traversing. The start node is the child and the end node is the parent. There are no properties for these relationships currently.
 * **TAXCHILDOF**: the standard relationship for connecting nodes with names. The start node is the child and the end node is the parent. Has the properties
     * **source**: the name of the taxonomy source (usually "ottol")
     * **childid**: the uid of the original child as ingest from the source
