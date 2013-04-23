@@ -31,12 +31,18 @@ If the node has taxonomy associated with it, it will have the properties
 
 ## Relationship types and properties of relationships
 * **MRCACHILDOF**: the standard relationship in the graph that is used for traversing. There will only be one of these between two nodes. They have no relationship to the source trees that are input and are just used for easy traversing. The start node is the child and the end node is the parent.
-* **TAXCHILDOF**: the standard node for connecting nodes with names. The start node is the child and the end node is the parent. Has the properties
-    * **source**:
-    * **childid**: 
-    * **parentid**: 
-* **SYNONYMOF**: the node for connecting synonyms (if there are any) of a node to the node.
-* **STREECHILDOF**: //standard rel for input tree, from node to parent
+* **TAXCHILDOF**: the standard relationship for connecting nodes with names. The start node is the child and the end node is the parent. Has the properties
+    * **source**: the name of the taxonomy source (usually "ottol")
+    * **childid**: the uid of the original child as ingest from the source
+    * **parentid**: the uid of the original parent as ingest from the source
+* **SYNONYMOF**: the relationship for connecting synonyms (if there are any) of a node to the node.
+* **STREECHILDOF**: the relationship connecting nodes that are the result of source tree ingest. There can be many of these connecting two nodes if there are nodes that are seen in many source trees. The start node is the child and the end node is the parent. These have the properties
+    * **branch_length**: branch lengths as read from the original source trees.
+    * **licas**: the reference to the least inclusive common ancestor nodes. There can be at least 1 and as many as there are ambiguous mappings.
+    * **exclusive_mrca**: the list of the mrcas that are exclusive to this node
+    * **root_exclusive_mrca**: the list of the taxa (with the list being the original mapping to the Long ids of the nodes in the graph) **this is currently the same as the metadata node original_taxa_map and can be deleted once the references are corrected in the code**
+    * **source**: the name of the source from which this relationship came
+    * **inclusive_relids**: 
 * **SYNTHCHILDOF**: // standard rel for stored synthesis tree
 * **METADATAFOR**:
 
