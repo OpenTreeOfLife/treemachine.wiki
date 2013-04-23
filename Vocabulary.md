@@ -48,6 +48,17 @@ If the node has taxonomy associated with it, it will have the properties
 * **METADATAFOR**: the relationship pointing from metadata node to the root node(s). It currently has no additional properties.
 
 ## Indices
+### Node indices
+* **sourceMetaNodes**:
+* **graphNamedNodes**:
+* **synTaxUIDNodes**:
+* **sourceRootNodes**:
+* **graphTaxNewNodes**:
+* **graphNamedNodesSyns**:
+* **graphTaxUIDNodes**:
+
+### Relationship indices
+* **sourceRels**: 
 
 # Jade objects
 There are objects that are present in the jade package. 
