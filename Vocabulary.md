@@ -18,22 +18,26 @@ For each of the source trees loaded in the graph there will be a metadata node. 
 These are the typical nodes in the graph. They have the properties
 * **mrca**: list of the taxa Long database ids included in this node
 * **nested_mrca**: list of the nested taxa Long database ids included in this node
+
+### Taxonomy node
 If the node has taxonomy associated with it, it will have the properties
 * **name**: name for the node
 * **uniqname**: unique name for the node (if there are homonyms)
 * **tax_rank**: rank from the source taxonomy
 * **tax_source**: source for the name (probably ottol)
 * **tax_sourceid**: original unique id from the source
+* **tax_sourcepid**: original unique id for the parent from the source
 * **tax_parent_uid**: ottol id for the parent
 * **tax_uid**: ottol id for the name
-* **tax_sourcepid**: original unique id for the parent from the source
+* **Question:**: Won't there be a TAXCHILDOF relationship to the parent? If so, it seems like we don't need to store **tax_sourcepid** and **tax_parent_uid**.
 
 ## Relationship types and properties of relationships
 * **MRCACHILDOF**: the standard relationship in the graph that is used for traversing. There will only be one of these between two nodes. They have no relationship to the source trees that are input and are just used for easy traversing. The start node is the child and the end node is the parent. There are no properties for these relationships currently.
 * **TAXCHILDOF**: the standard relationship for connecting nodes with names. The start node is the child and the end node is the parent. Has the properties
     * **source**: the name of the taxonomy source (usually "ottol")
-    * **childid**: the uid of the original child as ingest from the source. **Question"** Are **childid** and **parentid** identical to the "tax_uid" property of the start and end nodes for the relationship? (if so why do we store them, if not what is the distinction)
+    * **childid**: the uid of the original child as ingest from the source.
     * **parentid**: the uid of the original parent as ingest from the source
+    * **Question:** Are **childid** and **parentid** identical to the "tax_uid" property of the start and end nodes for the relationship? If so why do we store them? If not what is the distinction?
 * **SYNONYMOF**: the relationship for connecting synonyms (if there are any) of a node to the node.
 * **STREECHILDOF**: the relationship connecting nodes that are the result of source tree ingest. There can be many of these connecting two nodes if there are nodes that are seen in many source trees. The start node is the child and the end node is the parent. These have the properties
     * **branch_length**: branch lengths as read from the original source trees.
