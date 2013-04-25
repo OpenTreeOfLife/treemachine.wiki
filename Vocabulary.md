@@ -32,7 +32,7 @@ If the node has taxonomy associated with it, it will have the properties
 * **MRCACHILDOF**: the standard relationship in the graph that is used for traversing. There will only be one of these between two nodes. They have no relationship to the source trees that are input and are just used for easy traversing. The start node is the child and the end node is the parent. There are no properties for these relationships currently.
 * **TAXCHILDOF**: the standard relationship for connecting nodes with names. The start node is the child and the end node is the parent. Has the properties
     * **source**: the name of the taxonomy source (usually "ottol")
-    * **childid**: the uid of the original child as ingest from the source
+    * **childid**: the uid of the original child as ingest from the source. **Question"** Are **childid** and **parentid** identical to the "tax_uid" property of the start and end nodes for the relationship? (if so why do we store them, if not what is the distinction)
     * **parentid**: the uid of the original parent as ingest from the source
 * **SYNONYMOF**: the relationship for connecting synonyms (if there are any) of a node to the node.
 * **STREECHILDOF**: the relationship connecting nodes that are the result of source tree ingest. There can be many of these connecting two nodes if there are nodes that are seen in many source trees. The start node is the child and the end node is the parent. These have the properties
