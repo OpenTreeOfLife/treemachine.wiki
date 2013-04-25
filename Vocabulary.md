@@ -35,24 +35,7 @@ Taxonomy nodes are a special form of graph node. References to them are stored i
 If an input taxonomy has an associated synonym file, then nodes will be created for each synonym. Each synonym node will have a SYNONYMOF relationship pointing to the taxonomy node that corresponds to the accepted name. The synonym node will be indexed in the graphNamedNodesSyns index (by the "name" key), and in the "synTaxUIDNodes" index (with key tax\_uid) if it has a tax\_uid.  Each synonym node will have the following properties:
 * **name** a string
 * **tax\_uid** a string representation of the ID
-* **nametype** a string such as:
-** acronym
-** anamorph
-** authority
-** blast name
-** common name
-** equivalent name
-** genbank acronym
-** genbank anamorph
-** genbank common name
-** genbank synonym
-** includes
-** in-part
-** misnomer
-** misspelling
-** synonym
-** teleomorph
-** type material
+* **nametype** a string such as: "acronym", "anamorph", "authority", "blast name", "common name", "equivalent name", "genbank acronym", "genbank anamorph", "genbank common name", "genbank synonym", "includes", "in-part", "misnomer", "misspelling", "synonym", "teleomorph", "type material"
 * **source** string such as "ncbi"
 
 
