@@ -20,7 +20,7 @@ These are the typical nodes in the graph. They have the properties
 * **nested_mrca**: list of the nested taxa Long database ids included in this node
 
 ### Taxonomy node
-If the node has taxonomy associated with it, it will have the properties
+Taxonomy nodes are a special form of graph node. References to them are stored in the graphNamedNodes index (under the "name" key). If they have a non-empty tax\_uid, they will be stored in the graphTaxUIDNodes index (under the tax\_uid key. The nodes from the same taxonomy will be connected via TAXCHILDOF relationships. Taxonomy nodes have following properites (in addition to general properties listed in the "Default node" section):
 * **name**: name for the node
 * **uniqname**: unique name for the node (if there are homonyms)
 * **tax_rank**: rank from the source taxonomy
@@ -29,7 +29,11 @@ If the node has taxonomy associated with it, it will have the properties
 * **tax_sourcepid**: original unique id for the parent from the source
 * **tax_parent_uid**: ottol id for the parent
 * **tax_uid**: ottol id for the name
-* **Question:**: Won't there be a TAXCHILDOF relationship to the parent? If so, it seems like we don't need to store **tax_sourcepid** and **tax_parent_uid**.
+* **Question:**: Won't there be a TAXCHILDOF relationship to the parent? If so, it seems like we don't need to store "tax\_sourcepid" and "tax\_parent\_uid".
+
+### Synonym nodes
+If an input taxonomy has an associated synonym file, then nodes will be created for each synonym. 
+
 
 ## Relationship types and properties of relationships
 * **MRCACHILDOF**: the standard relationship in the graph that is used for traversing. There will only be one of these between two nodes. They have no relationship to the source trees that are input and are just used for easy traversing. The start node is the child and the end node is the parent. There are no properties for these relationships currently.
