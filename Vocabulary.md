@@ -24,7 +24,7 @@ Taxonomy nodes are a special form of graph node. References to them are stored i
 * **name**: name for the node
 * **uniqname**: unique name for the node (if there are homonyms)
 * **tax_rank**: rank from the source taxonomy
-* **tax_source**: source for the name (probably ottol)
+* **tax_source**: source for the name such as "ncbi"
 * **tax_sourceid**: original unique id from the source
 * **tax_sourcepid**: original unique id for the parent from the source
 * **tax_parent_uid**: ottol id for the parent
@@ -32,7 +32,28 @@ Taxonomy nodes are a special form of graph node. References to them are stored i
 * **Question:**: Won't there be a TAXCHILDOF relationship to the parent? If so, it seems like we don't need to store "tax\_sourcepid" and "tax\_parent\_uid".
 
 ### Synonym nodes
-If an input taxonomy has an associated synonym file, then nodes will be created for each synonym. 
+If an input taxonomy has an associated synonym file, then nodes will be created for each synonym. Each synonym node will have a SYNONYMOF relationship pointing to the taxonomy node that corresponds to the accepted name. The synonym node will be indexed in the graphNamedNodesSyns index (by the "name" key), and in the "synTaxUIDNodes" index (with key tax\_uid) if it has a tax\_uid.  Each synonym node will have the following properties:
+* **name** a string
+* **tax\_uid** a string representation of the ID
+* **nametype** a string such as:
+** acronym
+** anamorph
+** authority
+** blast name
+** common name
+** equivalent name
+** genbank acronym
+** genbank anamorph
+** genbank common name
+** genbank synonym
+** includes
+** in-part
+** misnomer
+** misspelling
+** synonym
+** teleomorph
+** type material
+* **source** string such as "ncbi"
 
 
 ## Relationship types and properties of relationships
