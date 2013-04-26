@@ -6,11 +6,11 @@ There are many ways to synthesize the tree. Here is a guide to the code that all
 
 First, here is an example of use (the draft synthesis method modified from GraphExplorer.java):
      
-To define a synthesis protocol, first we initialize a RelationshipEvaluator object:
+To define a synthesis protocol, first we initialize a `RelationshipEvaluator` object:
 
         RelationshipEvaluator draftSynthesisMethod = new RelationshipEvaluator();
 
-To set filtering criteria, we can initialize a RelationshipFilter object, and assign individual filtering criteria to it. Here we define a filter that will only accept relationships from studies after the year 1999. Source property filters must be supplied with an the node index for the source metadata nodes, from which they will extract the metadata to filter upon. Finally, we assign the filtering method to the synthesis protocol.
+To set filtering criteria, we can initialize a `RelationshipFilter` object, and assign individual filtering criteria to it. Here we define a filter that will only accept relationships from studies after the year 1999. Source property filters must be supplied with an the node index for the source metadata nodes, from which they will extract the metadata to filter upon. Finally, we assign the filtering method to the synthesis protocol.
 
         RelationshipFilter rf = new RelationshipFilter();
 
@@ -20,7 +20,7 @@ To set filtering criteria, we can initialize a RelationshipFilter object, and as
 
         draftSynthesisMethod.setFilter(rs);
 
-To set ranking criteria, we first initialize a RelationshipRanker object, to which we can assign ranking criteria. We will rank first using a priority list, which we need to build. The datatype of the priority list will be inferred by the ranking criterion. The values of the priority list should be of the same type as the property used for ranking, but for now we must store them as a list of `<Object>`.
+To set ranking criteria, we first initialize a `RelationshipRanker` object, to which we can assign ranking criteria. We will rank first using a priority list, which we need to build. The datatype of the priority list will be inferred by the ranking criterion. The values of the priority list should be of the same type as the property used for ranking, but for now we must store them as a list of `<Object>`.
 
         RelationshipRanker rs = new RelationshipRanker();
 
@@ -29,7 +29,7 @@ To set ranking criteria, we first initialize a RelationshipRanker object, to whi
         	sourceIdPriorityList.add((Object) sourceId);
         }
 
-Now we can add the ranking criteria to the ranker. The orderings will be executed in reverse order, so that ranking criteria added first have higher priority. Here we define a criterion that will rank relationships by source property "studyId", according to the specified priority list. We specify the source property used by passing an element of the opentree.synthesis.SourceProperty enum. All available source properties are defined there.
+Now we can add the ranking criteria to the ranker. The orderings will be executed in reverse order, so that ranking criteria added first have higher priority. Here we define a criterion that will rank relationships by source property "studyId", according to the specified priority list. We specify the source property used by passing an element of the `opentree.synthesis.SourceProperty` enum. All available source properties are defined there.
 
         rs.addCriterion(new SourcePropertyPrioritizedRankingCriterion(
             SourceProperty.STUDYID, sourceIdPriorityList, sourceMetaIndex));
@@ -46,7 +46,7 @@ Finally, we set the conflict resolution criterion for the synthesis protocol.
         RelationshipConflictResolver rcr = new RelationshipConflictResolver(new AcyclicRankPriorityResolution());
         draftSynthesisMethod.setConflictResolver(rcr);
 
-We can now use the RelationshipEvaluator that defines our synthesis method to do a synthesis traversal. Below we supply it to the draftSynthesisRecur method (defined in GraphExplorer.java), which will traverse the graph and store the synthesized relationships. Alternatively we could define other recursive functions to store the synthesized rels in other ways, etc. Refer to GraphExplorer.java for more details.  
+We can now use the `RelationshipEvaluator` that defines our synthesis method to do a synthesis traversal. Below we supply it to the `draftSynthesisRecur` method (defined in GraphExplorer.java), which will traverse the graph and store the synthesized relationships. Alternatively we could define other recursive functions to store the synthesized rels in other ways, etc. Refer to GraphExplorer.java for more details.  
         
         // set empty parameters for initial recursion:
         Node originalParent = null;
@@ -73,12 +73,12 @@ Synthesis is performed as a traversal that makes decisions at each node about wh
 2. A relationship ranker
 3. A conflict resolution method
 
-Decisions are made using information supplied to each of these elements. The decision making-process first filters the set of all incoming STREECHILDOF relationships, then ranks the remaining relationships, and then chooses some set of these according to the conflict resolution method. Any number of methods could be defined to perform each of these steps in various ways; there are (very simple) Java interfaces defined for each of these steps--new methods must of filtering, ranking, and conflict resolution must implement the appropriate interface.
+Decisions are made using information supplied to each of these elements. The decision making-process first filters the set of all incoming `STREECHILDOF` relationships, then ranks the remaining relationships, and then chooses some set of these according to the conflict resolution method. Any number of methods could be defined to perform each of these steps in various ways; there are (very simple) Java interfaces defined for each of these steps--new methods must of filtering, ranking, and conflict resolution must implement the appropriate interface.
 
-Filtering and ranking methods implement the FilterCriterion and RankingCriterion interfaces, respectively. Currently, there is one available filtering method (SourcePropertyFilterCriterion) that allows source properties to be filtered using the comparison methods defined in FilterComparisonMethod (>, <, <=, >=, ==, !=). Available ranking methods allow ranking based on source properties in a regular order (SourcePropertyRankingCriterion, which accepts an ordering method defined in the RankingOrder enum), or ranking based on source properties using an arbitrary order that is pre-defined (SourcePropertyPrioritizedRankingCriterion, which accepts a priority list). Filtering and ranking criteria can be combined. See examples above for how to use these classes to define a synthesis query. 
+Filtering and ranking methods implement the `FilterCriterion` and `RankingCriterion` interfaces, respectively. Currently, there is one available filtering method (`SourcePropertyFilterCriterion`) that allows source properties to be filtered using the comparison methods defined in `FilterComparisonMethod` (>, <, <=, >=, ==, !=). Available ranking methods allow ranking based on source properties in a regular order (`SourcePropertyRankingCriterion`, which accepts an ordering method defined in the `RankingOrder` enum), or ranking based on source properties using an arbitrary order that is pre-defined (`SourcePropertyPrioritizedRankingCriterion`, which accepts a priority list). Filtering and ranking criteria can be combined. See examples above for how to use these classes to define a synthesis query. 
 
-There is currently one available conflict-resolution method: AcyclicRankPriorityResolution (see example above). This method uses the order-preference defined by the RelationshipRanker to prefer paths and guarantees a fully acyclic result. Currently, conflict resolution methods cannot be combined in the same way that filtering and ranking methods can. 
+There is currently one available conflict-resolution method: `AcyclicRankPriorityResolution` (see example above). This method uses the order-preference defined by the `RelationshipRanker` to prefer paths and guarantees a fully acyclic result. Currently, conflict resolution methods cannot be combined in the same way that filtering and ranking methods can.
 
-Future additions should include a conflict resolution class for the branch and bound approach that Stephen built, and may also include other things like the possibility of node-based filtering, and more specific relationship ranking (e.g. if condition A is met, then do ranking X, otherwise do ranking Y).
+Future additions should include a conflict resolution class for Stephen's branch and bound approach to maximizing the number of included taxa, and may also include other things like the possibility of node-based filtering, and more specific relationship ranking (e.g. if condition A is met, then do ranking X, otherwise do ranking Y).
 
 The appropriate classes are all in the opentree.synthesis package.
