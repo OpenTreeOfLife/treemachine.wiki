@@ -14,7 +14,6 @@ To set filtering criteria, we can initialize a RelationshipFilter object, and as
 
         RelationshipFilter rf = new RelationshipFilter();
 
-        RelationshipFilter rf = new RelationshipFilter();
         rf.addCriterion(new SourcePropertyFilterCriterion(
             SourceProperty.YEAR, FilterComparisonMethod.GREATEROREQUAL,
             new TestValue(2000), sourceMetaIndex));
