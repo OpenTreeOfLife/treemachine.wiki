@@ -20,7 +20,7 @@ To set filtering criteria, we can initialize a RelationshipFilter object, and as
 
         draftSynthesisMethod.setFilter(rs);
 
-To set ranking criteria, we first initialize a RelationshipRanker object, to which we can assign ranking criteria. We will rank first using a priority list, which we need to build. The datatype of the priority list will be inferred by the ranking criterion. The values of the priority list should be of the same type as the property used for ranking, but for now we must store them as a list of <Object>.
+To set ranking criteria, we first initialize a RelationshipRanker object, to which we can assign ranking criteria. We will rank first using a priority list, which we need to build. The datatype of the priority list will be inferred by the ranking criterion. The values of the priority list should be of the same type as the property used for ranking, but for now we must store them as a list of `<Object>`.
 
         RelationshipRanker rs = new RelationshipRanker();
 
