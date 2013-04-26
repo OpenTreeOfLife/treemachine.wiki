@@ -56,6 +56,7 @@ If an input taxonomy has an associated synonym file, then nodes will be created 
     * **inclusive_relids**: the list of streechildof relationships that are involved with this mapping.  
 * **SYNTHCHILDOF**: the relationship created from synthesis analysis. The start node is the child and the end node is the parent.
     * **name**: name for the synthesis stored tree
+    * **supporting_sources**: an array of strings containing the names of the sources that exhibit (i.e. support) this relationship. source names correspond exactly to the **source** property of the supporting relationships and can be used to access the corresponding source metadata nodes via the **souceMetaNodes** index.
 * **METADATAFOR**: the relationship pointing from metadata node to the root node(s). It currently has no additional properties.
 
 ## Indices
