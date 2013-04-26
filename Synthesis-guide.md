@@ -1,6 +1,6 @@
 # Tree synthesis methods #
 
-There are many ways to synthesize the tree. Here is a guide to the code that allows for flexible construction of synthetic trees.
+There are many ways to synthesize the tree. Here is a guide to the code that allows for flexible construction of synthetic trees. All classes discussed here are in the opentree.synthesis package.
 
 ## Example ##
 
@@ -67,18 +67,23 @@ We can now use the `RelationshipEvaluator` that defines our synthesis method to 
 
 ## More information ##
 
-Synthesis is performed as a traversal that makes decisions at each node about which relationships to follow from that node to its children. There are essentially three elements of a synthesis query:
+Synthesis is performed as a traversal that makes decisions at each node about which relationships to follow from that node to its children. A synthesis query protocol is defined within a `RelationshipEvaluator` object. There are essentially three elements of a synthesis query, which correspond to specific objects that can be assigned to a `RelationshipEvaluator`:
 
-1. A relationship filter
-2. A relationship ranker
-3. A conflict resolution method
+1. A relationship filter (class `RelationshipFilter`)
+2. A relationship ranker (class `RelationshipRanker`)
+3. A conflict resolution method (class `RelationshipConflictResolver`)
 
-Decisions are made using information supplied to each of these elements. The decision making-process first filters the set of all incoming `STREECHILDOF` relationships, then ranks the remaining relationships, and then chooses some set of these according to the conflict resolution method. Any number of methods could be defined to perform each of these steps in various ways; there are (very simple) Java interfaces defined for each of these steps--new methods must of filtering, ranking, and conflict resolution must implement the appropriate interface.
+Decisions are made using information supplied to each of these elements. The decision making-process occurs at each node in the traversal. First, the filters defined in the supplied `RelationshipFilter` object are applied to the set of all incoming `STREECHILDOF` relationships for the given node (these originate from the node's children). Then, the remaining relationships are ranked according to the protocols defined in the supplied `RelationshipRanker` object, and then some set of these ranked relationship are chosen according to the method defined in the supplied `RelationshipConflictResolver` object. Any of these objects can be omitted, if so then that step is skipped. For example, if no filter, ranker, or resolver were supplied, then all `STREECHILDOF` relationships would be included in the final synthesized graph.
 
-Filtering and ranking methods implement the `FilterCriterion` and `RankingCriterion` interfaces, respectively. Currently, there is one available filtering method (`SourcePropertyFilterCriterion`) that allows source properties to be filtered using the comparison methods defined in `FilterComparisonMethod` (>, <, <=, >=, ==, !=). Available ranking methods allow ranking based on source properties in a regular order (`SourcePropertyRankingCriterion`, which accepts an ordering method defined in the `RankingOrder` enum), or ranking based on source properties using an arbitrary order that is pre-defined (`SourcePropertyPrioritizedRankingCriterion`, which accepts a priority list). Filtering and ranking criteria can be combined. See examples above for how to use these classes to define a synthesis query. 
+Any number of methods could be defined to perform each of the three steps above in various ways. There are (very simple) Java interfaces defined for the filtering and ranking criteria (`FilterCriterion` and `RankingCriterion` interfaces respectively), and the conflict resolution method (`ConflictResolutionMethod`). New methods of filtering, ranking, and conflict resolution must implement the appropriate interface.
+
+Currently, there is one available filtering method (`SourcePropertyFilterCriterion`) that allows source properties to be filtered using the comparison methods defined in `FilterComparisonType` (>, <, <=, >=, ==, !=). Available ranking methods allow ranking based on source properties in a regular order (`SourcePropertyRankingCriterion`, which accepts an ordering method defined in the `RankingOrder` enum), or ranking based on source properties using an arbitrary order that is pre-defined (`SourcePropertyPrioritizedRankingCriterion`, which accepts a priority list). Filtering and ranking criteria can be combined. See examples above for how to use these classes to define a synthesis query. 
 
 There is currently one available conflict-resolution method: `AcyclicRankPriorityResolution` (see example above). This method uses the order-preference defined by the `RelationshipRanker` to prefer paths and guarantees a fully acyclic result. Currently, conflict resolution methods cannot be combined in the same way that filtering and ranking methods can.
 
-Future additions should include a conflict resolution class for Stephen's branch and bound approach to maximizing the number of included taxa, and may also include other things like the possibility of node-based filtering, and more specific relationship ranking (e.g. if condition A is met, then do ranking X, otherwise do ranking Y).
+## Future work ##
+IF this organization and approach is compatible with the intended future directions of other synthesis methods (e.g. the synthesis library), several additional methods that should be included are:
 
-The appropriate classes are all in the opentree.synthesis package.
+* Conflict resolution using Stephen's branch and bound approach to maximizing the number of included taxa
+* Node-based filtering
+* More specific relationship ranking (e.g. if condition A is met, then do ranking X, otherwise do ranking Y).
