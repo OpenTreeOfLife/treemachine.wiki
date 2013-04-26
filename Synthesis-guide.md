@@ -1,8 +1,7 @@
 There are many ways to synthesize the tree. Here is a guide to the code that allows for flexible construction of synthetic trees.
 
 First, here is an example of use (the draft synthesis method modified from GraphExplorer.java):
-
-~~~                
+     
         // To define a synthesis protocol, first we initialize a RelationshipEvaluator object
         RelationshipEvaluator draftSynthesisMethod = new RelationshipEvaluator();
 
@@ -66,7 +65,6 @@ First, here is an example of use (the draft synthesis method modified from Graph
         } finally {
         	tx.finish();
         }
-~~~
 
 Synthesis is performed as a traversal that makes decisions at each node about which relationships to follow from that node to its children. There are essentially three elements of a synthesis query:
 
