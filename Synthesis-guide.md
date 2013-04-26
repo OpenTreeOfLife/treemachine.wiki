@@ -10,7 +10,7 @@ To define a synthesis protocol, first we initialize a RelationshipEvaluator obje
 
         RelationshipEvaluator draftSynthesisMethod = new RelationshipEvaluator();
 
-To set filtering criteria, we can initialize a RelationshipFilter object, and assign individual filtering criteria to it. Here we define a filter that will only accept relationships from studies after the year 1999. Finally, we assign the filtering method to the synthesis protocol.
+To set filtering criteria, we can initialize a RelationshipFilter object, and assign individual filtering criteria to it. Here we define a filter that will only accept relationships from studies after the year 1999. Source property filters must be supplied with an the node index for the source metadata nodes, from which they will extract the metadata to filter upon. Finally, we assign the filtering method to the synthesis protocol.
 
         RelationshipFilter rf = new RelationshipFilter();
 
