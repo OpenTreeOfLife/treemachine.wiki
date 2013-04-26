@@ -67,7 +67,13 @@ We can now use the `RelationshipEvaluator` that defines our synthesis method to 
 
 At each step in the recursive process, we call the `RelationshipEvaluator.evaluateBestPaths(Node n)` method to get the set of optimum paths given the query parameters. The following code snippet is taken from within the `draftSynthesisRecur` method of GraphExplorer.java.
 
-
+        // use the RelationshipEvaluator `re` to get the preferred relationships for this node
+        Iterable<Relationship> relsToFollow = re.evaluateBestPaths(curNode);
+        
+        // continue recursion
+        for (Relationship rel : relsToFollow) {
+            draftSynthesisRecur(rel.getStartNode(), curNode, re, synthTreeName);
+        }
 
 ## More information ##
 
