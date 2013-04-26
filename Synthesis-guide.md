@@ -65,6 +65,10 @@ We can now use the `RelationshipEvaluator` that defines our synthesis method to 
         	tx.finish();
         }
 
+At each step in the recursive process, we call the `RelationshipEvaluator.evaluateBestPaths(Node n)` method to get the set of optimum paths given the query parameters. The following code snippet is taken from within the `draftSynthesisRecur` method of GraphExplorer.java.
+
+
+
 ## More information ##
 
 Synthesis is performed as a traversal that makes decisions at each node about which relationships to follow from that node to its children. A synthesis query protocol is defined within a `RelationshipEvaluator` object. There are essentially three elements of a synthesis query, which correspond to specific objects that can be assigned to a `RelationshipEvaluator`:
