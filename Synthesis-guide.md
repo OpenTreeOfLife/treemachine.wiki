@@ -8,7 +8,12 @@ First, here is an example of use (the draft synthesis method modified from Graph
         // To set filtering criteria, initialize a RelationshipFilter object
         RelationshipFilter rf = new RelationshipFilter();
 
-        (include filtering example here)
+        // Assign individual filtering criteria to the filter object. Here we filter relationships
+        // from studies before the year 2000.
+        RelationshipFilter rf = new RelationshipFilter();
+        rf.addCriterion(new SourcePropertyFilterCriterion(
+            SourceProperty.YEAR, FilterComparisonMethod.GREATEROREQUAL,
+            new TestValue(2000), sourceMetaIndex));
 
         // Now assign the filtering method to the synthesis protocol
         draftSynthesisMethod.setFilter(rs);
