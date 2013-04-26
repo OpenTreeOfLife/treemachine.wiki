@@ -29,12 +29,12 @@ To set ranking criteria, we first initialize a `RelationshipRanker` object, to w
         	sourceIdPriorityList.add((Object) sourceId);
         }
 
-Now we can add the ranking criteria to the ranker. The orderings will be executed in reverse order, so that ranking criteria added first have higher priority. Here we define a criterion that will rank relationships by source property "studyId", according to the specified priority list. We specify the source property used by passing an element of the `opentree.synthesis.SourceProperty` enum. All available source properties are defined there.
+Now we can add the ranking criteria to the ranker. The orderings will be executed in reverse order, so that ranking criteria added first have higher priority. Here we define a criterion that will rank relationships by source property "ot:studyId", according to the specified priority list. We specify the source property used by passing an element of the `SourceProperty` enum. All available source properties are defined there.
 
         rs.addCriterion(new SourcePropertyPrioritizedRankingCriterion(
             SourceProperty.STUDYID, sourceIdPriorityList, sourceMetaIndex));
 
-Here we assign a secondary ranking according to the source property "studyYear" (this is probably meaningless in this case, since rels the same study id should have the same year as well), and then assign the entire ranking method to the synthesis protocol.
+Here we assign a secondary ranking according to the source property "ot:studyYear" (this is probably meaningless in this case, since rels the same study id should have the same year as well), and then assign the entire ranking method to the synthesis protocol.
 
         rs.addCriterion(new SourcePropertyRankingCriterion(
             SourceProperty.YEAR, RankingOrder.DECREASING, sourceMetaIndex));
