@@ -5,7 +5,7 @@ There are objects that are specific to the neo4j implementation.
 While there aren't node type specifications in neo4j, in our implementation we use nodes in a number of ways.
 ### Database root node
 There is a node with id 0 that contains metadata about the graph as a whole. It contains the properties
-* **newTaxUIDCurIter**: NO LONGER USED. WAS: a long that represents the highest taxomonic ID. The node will only contain this property if names have been added to the taxonomy in the graph
+* **newTaxUIDCurIter**: DEPRECATED. WAS: a long that represents the highest taxomonic ID. The node will only contain this property if names have been added to the taxonomy in the graph
 
 ### Metadata node
 For each of the source trees loaded in the graph there will be a metadata node. This node stores information about the source tree and points to the root(s) of the source tree in the graph. They have the properties
@@ -25,11 +25,12 @@ Taxonomy nodes are a special form of graph node. References to them are stored i
 * **uniqname**: unique name for the node (if there are homonyms)
 * **tax_rank**: rank from the source taxonomy
 * **tax_source**: source for the name such as "ncbi"
-* **tax_sourceid**: original unique id from the source
-* **tax_sourcepid**: original unique id for the parent from the source
+* **tax_sourceid**: DEPRECATED. WAS: original unique id from the source
+* **tax_sourcepid**: DEPRECATED. WAS: original unique id for the parent from the source
 * **tax_parent_uid**: ottol id for the parent
 * **tax_uid**: ottol id for the name
 * **Question:**: Won't there be a TAXCHILDOF relationship to the parent? If so, it seems like we don't need to store "tax\_sourcepid" and "tax\_parent\_uid".
+* * **possible answer**: we don't store tax_sourcepid anymore, but we still store tax_parent_uid. It allows us to get the parent without any db traversing, so may allow speed improvements at a modest cost of storage.
 
 ### Synonym nodes
 If an input taxonomy has an associated synonym file, then nodes will be created for each synonym. Each synonym node will have a SYNONYMOF relationship pointing to the taxonomy node that corresponds to the accepted name. The synonym node will be indexed in the graphNamedNodesSyns index (by the "name" key), and in the "synTaxUIDNodes" index (with key tax\_uid) if it has a tax\_uid.  Each synonym node will have the following properties:
