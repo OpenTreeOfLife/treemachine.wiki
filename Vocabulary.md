@@ -5,7 +5,7 @@ There are objects that are specific to the neo4j implementation.
 While there aren't node type specifications in neo4j, in our implementation we use nodes in a number of ways.
 ### Database root node
 There is a node with id 0 that contains metadata about the graph as a whole. It contains the properties
-* **newTaxUIDCurIter**: a long that represents the highest taxomonic ID. The node will only contain this property if names have been added to the taxonomy in the graph
+* **newTaxUIDCurIter**: NO LONGER USED. WAS: a long that represents the highest taxomonic ID. The node will only contain this property if names have been added to the taxonomy in the graph
 
 ### Metadata node
 For each of the source trees loaded in the graph there will be a metadata node. This node stores information about the source tree and points to the root(s) of the source tree in the graph. They have the properties
