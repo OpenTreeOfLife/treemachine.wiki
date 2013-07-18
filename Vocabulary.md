@@ -29,8 +29,7 @@ Taxonomy nodes are a special form of graph node. References to them are stored i
 * **tax_sourcepid**: DEPRECATED. WAS: original unique id for the parent from the source
 * **tax_parent_uid**: ottol id for the parent
 * **tax_uid**: ottol id for the name
-* **Question:**: Won't there be a TAXCHILDOF relationship to the parent? If so, it seems like we don't need to store "tax\_sourcepid" and "tax\_parent\_uid".
-* * **possible answer**: we don't store tax_sourcepid anymore, but we still store tax_parent_uid. It allows us to get the parent without any db traversing, so may allow speed improvements at a modest cost of storage.
+* **Question**: Won't there be a TAXCHILDOF relationship to the parent? If so, it seems like we don't need to store "tax\_sourcepid" and "tax\_parent\_uid". Possible answer to questions: we don't store tax_sourcepid anymore, but we still store tax_parent_uid. It allows us to get the parent without any db traversing, so may allow speed improvements at a modest cost of storage.
 
 ### Synonym nodes
 If an input taxonomy has an associated synonym file, then nodes will be created for each synonym. Each synonym node will have a SYNONYMOF relationship pointing to the taxonomy node that corresponds to the accepted name. The synonym node will be indexed in the graphNamedNodesSyns index (by the "name" key), and in the "synTaxUIDNodes" index (with key tax\_uid) if it has a tax\_uid.  Each synonym node will have the following properties:
