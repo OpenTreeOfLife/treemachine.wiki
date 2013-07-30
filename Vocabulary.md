@@ -6,6 +6,7 @@ While there aren't node type specifications in neo4j, in our implementation we u
 ### Database root node
 There is a node with id 0 that contains metadata about the graph as a whole. It contains the properties
 * **newTaxUIDCurIter**: DEPRECATED. WAS: a long that represents the highest taxomonic ID. The node will only contain this property if names have been added to the taxonomy in the graph
+* **draftTreeName**: a String that gives the SYNTHCHILDOF name property of the current synthesis
 
 ### Metadata node
 For each of the source trees loaded in the graph there will be a metadata node. This node stores information about the source tree and points to the root(s) of the source tree in the graph. They have the properties
@@ -13,6 +14,13 @@ For each of the source trees loaded in the graph there will be a metadata node. 
 * **source**: the name of the source that was added
 * **original_taxa_map**: the list of the taxa (with the list being the original mapping to the Long ids of the nodes in the graph)
 * and study specific nexson fields (see this [reference](https://docs.google.com/spreadsheet/ccc?key=0ArYBkaCSQjOwdDE0MXlKMktvRFR1dllrTXQxQTY5V0E#gid=0) for that information)
+
+### Synthesis metadata node
+For each synthesis tree, these nodes are created to point to the starting node of the synthesis. This node stores information about the source tree and points to the root of the synthetic tree. This is stored in the synthMetaNodes index. They have the properties
+* **name**:
+* **date**:
+* **synthmethod**:
+* **command**:
 
 ### Default node
 These are the typical nodes in the graph. They have the properties
@@ -63,6 +71,7 @@ If an input taxonomy has an associated synonym file, then nodes will be created 
 Indices work with a key1,key2 and value. So for example, often key1 will just be "name" and then key2 will be a name like "Panda" and then the value would be the node in the graph for Panda. For node indices, the value will be a node and for relationships the value will be a relationship. There is also the ability to have 
 ### Node indices
 * **sourceMetaNodes**: key1=source, key2=the source name or id, the nodes are the metadata nodes for the input source trees
+* **synthMetaNodes**: key1=name, key2=the synthname, the nodes are the synthmetadata nodes for each synthesis
 * **graphNamedNodes**: key1=name, key2=the name you are looking for, the nodes are nodes with names (probably from the taxonomy)
 * **synTaxUIDNodes**: key1=tax_uid, key2=the ottol id of the synonym, the node will be the taxonomy node not the synonym
 * **sourceRootNodes**: key1=rootnode or rootnodeForID, key2=the source name or id, the node will be the the source root node  
