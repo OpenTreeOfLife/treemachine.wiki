@@ -17,10 +17,11 @@ For each of the source trees loaded in the graph there will be a metadata node. 
 
 ### Synthesis metadata node
 For each synthesis tree, these nodes are created to point to the starting node of the synthesis. This node stores information about the source tree and points to the root of the synthetic tree. This is stored in the synthMetaNodes index. They have the properties
-* **name**:
-* **date**:
-* **synthmethod**:
-* **command**:
+* **name**: the name of the synthesis
+* **date**: the date of the analysis
+* **synthmethod**: the method used for synthesis (this is not currently but needs to have controlled vocabulary)
+* **command**: this is the command that was used for synthesis
+* **sourcenames**: this is a list of the sources that were used in the construction
 
 ### Default node
 These are the typical nodes in the graph. They have the properties
