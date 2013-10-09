@@ -1,3 +1,9 @@
+### Tutorials for running treemachine
+* [Just loading trees](https://github.com/OpenTreeOfLife/treemachine/wiki/Just-trees), so no additional taxonomy to load.
+* [Loading taxonomy] (https://github.com/OpenTreeOfLife/treemachine/wiki/Loading-taxonomy)
+* [Loading trees] (https://github.com/OpenTreeOfLife/treemachine/wiki/Loading-trees)
+* [Running synthesis] (https://github.com/OpenTreeOfLife/treemachine/wiki/Running-synthesis)
+
 ### Information for programming with treemachine
 * [Controlled vocabulary](https://github.com/OpenTreeOfLife/treemachine/wiki/Vocabulary) 
 * NexSON vocabulary can be found [here](https://docs.google.com/spreadsheet/ccc?key=0ArYBkaCSQjOwdDE0MXlKMktvRFR1dllrTXQxQTY5V0E#gid=0). You can also take a look at [this page](https://opentree.wikispaces.com/NexSON).
