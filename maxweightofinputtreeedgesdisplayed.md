@@ -1,4 +1,4 @@
-# Maximum Weight of Input Tree Nodes Displayed
+# Maximum Weight of Input Tree Edges Displayed
  
  
  [This iteb_support_theorem](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md) describes an ITEB score that is calculated for any **edge** in an output supertree given a set of input trees.
