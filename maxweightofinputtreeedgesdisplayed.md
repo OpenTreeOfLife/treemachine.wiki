@@ -3,7 +3,9 @@
  
  [This iteb_support_theorem](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md) describes an ITEB score that is calculated for any **edge** in an output supertree given a set of input trees.
 
-Here we describe a score for the entire supertree given a set of inputs.
+Here we describe a score for the entire supertree given a set of inputs which could be optimized by strictly ranking edge inclusion decisions by satisfying the grouping provided by the input trees given in order.
+
+This is **not** meant to imply that this is the scoring system used in tree-ranked based SBH-TAG synthesis. This is merely one possible scoring system that would justify the procedure.
 
 ## Notation
 (same as that used on the [iteb_support_theorem](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md) page. Although here we'll try to use `n` and `N` for nodes in input and the supertree respectively. `v` and `V` look too similar).
@@ -41,7 +43,33 @@ If each edge, `e`, in the input trees is assigned a weight `w(e)` then a supertr
     WSITED(T) = \sum_{e \in SITED(t)} w(e)
 
   
-# TAG resolution in terms of strict prefernce for tree ranking.
+# TAG resolution in terms of strict preference for tree ranking
+## tree ranking edge weights
+Consider the case in which input trees are ranked from the least important, `imp=1`,  to most important, `imp=|I|`.
+Let `e_i` refer to an edge with the highest weigh from a tree with `imp` score of `i`, and the tree be `t_i`
+Let the weights for every edge be positive numbers and the weights satisfying for every `e` in `t_i`:
+
+    w(e) > |E(t_[i-1])| w(e_[i-1]) + Z[i - 1]
+    
+where:
+
+    Z[1] = 0
+    Z[i] = \sum_{j=1}^{i-1}|E(t_[j])| w(e_[j])
+
+equivalently, we could define `Z[i]` recursively:
+
+    Z[i] = Z[i-1] + |E(t_[i-1])| w(e_[i-1)
+
+A weighting scheme that fits this set of constraints wiil be referred to as using "tree ranking edge weights". 
+
+This name comes from the fact that the weights for edges from trees with high importance scores are larger than the sum of the edge weights for all lower ranked trees.
+Under such a scheme, a tree has a higher `WSITED(T)` score if it displays one edge from a high ranked tree than it would if it displayed all of the edges from tree of lower importance.
+
+The TAG-based synthetic tree operation may not be guaranteed to find the optimal tree under system of maximizing the `WSITED(T)` score for a system of tree ranking edge weights.
+However, each synthesis decision at a node can be justified as optimizing the score under such a system.
+
+To prove that the synthesis maximizes the score, one would have to show that the construction of the TAG means that all of the relevant edges are incident on a node when a synthesis decision is being made.
+
 
 
   
