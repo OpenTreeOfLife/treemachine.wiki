@@ -15,3 +15,4 @@
 
 ### Theory
 * [This page](./MaxWeightOfInputTreeEdgesDisplayed) on the maximum weight of input tree edges displayed with no unsupported edges provides one way to think about the ranked source tree form of synthesis.
+* [This page](./Bipartition-method-for-ranked-synthesis) on ranked synthesis without the requirement of the TAG.
