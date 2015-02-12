@@ -38,3 +38,42 @@ While this procedure is not specific to treemachine, there are aspects of constr
 
 ##Complete aside
 In the output, I abbreviate consider the bipartitions with 0,1,and 2s. So 1100 would be a bipartition with the first two taxa as part of a clade. So for example, with name order a,b,c,d, 1100 would be created from any of these trees (((a,b),c),d) or ((a,b),(c,d)) or ((a,b),c,d) and 1010 would be with (a,c) in a clade together. I will use 2 to mean that the taxon was not present in the tree. So 1210 would be ((a,c),d) and the taxon b was not present in that tree.
+
+##Examples
+###First one
+Tree set is 
+
+    0 ((a,b),c);
+    1 ((a,d),c);
+    2 ((a,c),d);
+    3 ((a,c),b);
+
+Ranks are 
+
+    [0, 2, 1, 3]
+
+Conflicts are
+
+    {0: set([3]), 1: set([2]), 2: set([1]), 3: set([0])}
+
+Compatibles are (though not necessary to calculate separately)
+
+    {0: set([1, 2]), 1: set([0, 3]), 2: set([0, 3]), 3: set([1, 2])}
+
+Resolving conflicts by ranks looks like
+    
+    rank 0 test.tre_0 in conflict
+	(set(['a', 'b']), set(['c']))
+		removing (set(['a', 'c']), set(['b']))
+    rank 1 test.tre_2 in conflict
+	(set(['a', 'c']), set(['d']))
+		removing (set(['a', 'd']), set(['c']))
+
+Final bipartitions
+    
+    1102 (set(['a', 'b']), set(['c']))
+    1210 (set(['a', 'c']), set(['d']))
+
+Consensus tree
+    
+    (d,(c,(a,b)))
