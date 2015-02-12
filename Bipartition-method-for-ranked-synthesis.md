@@ -105,3 +105,46 @@ final bipartitions
 Consensus tree
 
     (v,(d,(c,(a,b))),(g,(e,f)))
+
+###Third
+Trees set is
+
+    0 (((a,b),c),d);
+    1 ((d,e,f),(g,h));
+    2 ((d,g),(a,f));
+
+
+Ranks
+    
+    [2, 0, 1]
+
+Bipartition set (so the ids make sense)
+
+    0 test3.tre_0 11120222
+    1 test3.tre_0 10120222
+    2 test3.tre_1 22211010
+    3 test3.tre_1 22200101
+    4 test3.tre_2 02221102
+    5 test3.tre_2 12220012
+
+Conflicts
+
+    {2: set([4]), 4: set([2])}
+
+Resolving conflicts
+    
+    rank 0 test3.tre_2 in conflict
+	(set(['d', 'g']), set(['a', 'f']))
+		removing (set(['e', 'd', 'f']), set(['h', 'g']))
+
+final bipartitions
+
+    11120222 (set(['a', 'c', 'b']), set(['d']))
+    10120222 (set(['a', 'b']), set(['c', 'd']))
+    22200101 (set(['h', 'g']), set(['e', 'd', 'f']))
+    02221102 (set(['d', 'g']), set(['a', 'f']))
+    12220012 (set(['a', 'f']), set(['d', 'g']))
+
+Consensus tree (my script seems to make a knee in there)
+
+    (e,d,(h,(g)),(f,(c,(a,b))))
