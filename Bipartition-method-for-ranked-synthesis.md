@@ -4,23 +4,23 @@ Here in lies a description of a simple algorithm for constructing synthetic tree
 For each rooted tree for analysis, extract bipartitions.
 
 For the trees 
-((a,b),c);
-((a,d),c);
-((a,c),d);
-((a,c),b);
+    ((a,b),c);
+    ((a,d),c);
+    ((a,c),d);
+    ((a,c),b);
 
 We get (ignore the first part, that is just output from my scripts). The second column is the biparition id. I will use that below
-test.tre 0  a,b c
-test.tre 1  a,d c
-test.tre 2  a,c d
-test.tre 3  a,c b
+    test.tre 0  a,b c
+    test.tre 1  a,d c
+    test.tre 2  a,c d
+    test.tre 3  a,c b
 
 ##Bipartition comparisons
 For each of the bipartitions, conduct an all by all comparison recording the conflicts between each bipartition.
 
 For the above set, we get these conflicts (they are symmetrical)
-a,b c conflicts with  a,c b
-a,d c conflicts with  a,d c
+    a,b c conflicts with  a,c b
+    a,d c conflicts with  a,d c
 
 ##Resolve conflicts
 Start with a set of all biparitions. We will remove conflicting biparitions in order of rank. Assume we have a ranking of the sources and we have a hash of the bipartition (id) and the set of bipartitions to which this conflicts. 
