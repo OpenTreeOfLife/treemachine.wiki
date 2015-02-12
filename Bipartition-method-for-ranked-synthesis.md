@@ -77,3 +77,36 @@ Final bipartitions
 Consensus tree
     
     (d,(c,(a,b)))
+
+
+###Second
+Tree set is 
+    
+    0 ((a,b),c);
+    1 (((a,c),d),e);
+    2 (((e,f),g),v,a);
+ 
+Ranks are 
+ 
+    [0, 2, 1]
+
+Conflicts are
+
+    {}
+
+final bipartitions
+
+    10122222 (set(['a', 'b']), set(['c']))
+    11201222 (set(['a', 'c', 'd']), set(['e']))
+    11200222 (set(['a', 'c']), set(['e', 'd']))
+    22212110 (set(['e', 'g', 'f']), set(['v']))
+    22212010 (set(['e', 'f']), set(['g', 'v']))
+    10122222 set(['a', 'b'])
+    11201222 set(['a', 'c', 'd'])
+    11200222 set(['a', 'c'])
+    22212110 set(['e', 'g', 'f'])
+    22212010 set(['e', 'f'])
+
+Consensus tree
+
+    (v,(d,(c,(a,b))),(g,(e,f)))
