@@ -101,11 +101,6 @@ final bipartitions
     11200222 (set(['a', 'c']), set(['e', 'd']))
     22212110 (set(['e', 'g', 'f']), set(['v']))
     22212010 (set(['e', 'f']), set(['g', 'v']))
-    10122222 set(['a', 'b'])
-    11201222 set(['a', 'c', 'd'])
-    11200222 set(['a', 'c'])
-    22212110 set(['e', 'g', 'f'])
-    22212010 set(['e', 'f'])
 
 Consensus tree
 
