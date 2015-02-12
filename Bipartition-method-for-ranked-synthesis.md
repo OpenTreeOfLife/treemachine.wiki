@@ -30,7 +30,8 @@ While this hash has members, proceed to the next conflicting set in order of ran
 While this procedure is not specific to treemachine, there are aspects of constructing synthesis in opentree that warrant comment. 
 - Mapping to deepest node: Because we have trees with tips that start at different parts of the taxonomy, we map to the deepest node (so if you have kangaroo sister to homo sapiens, we will map the kangaroo to marsupials and homo to placentals). For the above procedure, we would output the entire taxonomy mrca of marsupials instead of either the ott id for marsupials or the one for kangaroos. Because the kangaroo one is not informative, it may make no difference. This should be checked. 
 - Nexson processing will need to be done in treemachine because of the taxonomy processing that occurs there and the trimming of tips that are not mapped, etc.
-- Once a tree or subtree is produced (this only needs to be done in areas with overlapping taxa so plants by themselves, animals, etc.) this can then be loaded as is into treemachine. The only additional step in treemachine will be the placement of taxonomy.  
+- Once a tree or subtree is produced (this only needs to be done in areas with overlapping taxa so plants by themselves, animals, etc.) this can then be loaded as is into treemachine. The only additional step in treemachine will be the placement of taxonomy. 
+- An additional step will be required to report with the web application the supported edges. 
 
 ##Complete aside
 In the output, I abbreviate consider the bipartitions with 0,1,and 2s. So 1100 would be a bipartition with the first two taxa as part of a clade. So for example, with name order a,b,c,d, 1100 would be created from any of these trees (((a,b),c),d) or ((a,b),(c,d)) or ((a,b),c,d) and 1010 would be with (a,c) in a clade together. I will use 2 to mean that the taxon was not present in the tree. So 1210 would be ((a,c),d) and the taxon b was not present in that tree.
