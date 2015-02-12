@@ -4,12 +4,14 @@ Here in lies a description of a simple algorithm for constructing synthetic tree
 For each rooted tree for analysis, extract bipartitions.
 
 For the trees 
+
     ((a,b),c);
     ((a,d),c);
     ((a,c),d);
     ((a,c),b);
 
 We get (ignore the first part, that is just output from my scripts). The second column is the biparition id. I will use that below
+
     test.tre 0  a,b c
     test.tre 1  a,d c
     test.tre 2  a,c d
@@ -19,6 +21,7 @@ We get (ignore the first part, that is just output from my scripts). The second 
 For each of the bipartitions, conduct an all by all comparison recording the conflicts between each bipartition.
 
 For the above set, we get these conflicts (they are symmetrical)
+
     a,b c conflicts with  a,c b
     a,d c conflicts with  a,d c
 
