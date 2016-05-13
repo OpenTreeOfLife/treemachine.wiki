@@ -1,3 +1,7 @@
+In early 2016 we retired most of the code that was in this repository and the synthesis method that it implemented.  What remains is 'tm-lite' which is described [here](https://github.com/OpenTreeOfLife/treemachine/blob/master/README.md).
+
+That means that most of the material in this wiki is out of date, as it was prepared when the previous method was current.
+
 ### Tutorials for running treemachine
 * [Just loading trees](https://github.com/OpenTreeOfLife/treemachine/wiki/Just-trees), so no additional taxonomy to load.
 * [Loading taxonomy] (https://github.com/OpenTreeOfLife/treemachine/wiki/Loading-taxonomy)
