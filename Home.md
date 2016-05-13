@@ -2,6 +2,8 @@ In early 2016 we retired most of the code that was in this repository and the sy
 
 That means that most of the material in this wiki is out of date, as it was prepared when the previous method was current.
 
+For general information about Open Tree of Life, see [here](https://github.com/OpenTreeOfLife/germinator/wiki).
+
 ### Tutorials for running treemachine
 * [Just loading trees](https://github.com/OpenTreeOfLife/treemachine/wiki/Just-trees), so no additional taxonomy to load.
 * [Loading taxonomy] (https://github.com/OpenTreeOfLife/treemachine/wiki/Loading-taxonomy)
